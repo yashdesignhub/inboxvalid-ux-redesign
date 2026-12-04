@@ -4,9 +4,13 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  experimental: {
-    turbopackPluginRuntimeStrategy: "forceWorkerThreads",
-  },
+  ...(process.env.SANDBOX_WORKER_THREADS === "1"
+    ? {
+        experimental: {
+          turbopackPluginRuntimeStrategy: "forceWorkerThreads",
+        },
+      }
+    : {}),
   turbopack: {
     rules: {
       "*.css": {
